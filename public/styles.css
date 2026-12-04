@@ -444,6 +444,70 @@ h3 {
   font-size: 0.94rem;
 }
 
+.issues-accordion {
+  margin-top: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.issues-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.62rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background 160ms ease;
+}
+
+.issues-summary::-webkit-details-marker {
+  display: none;
+}
+
+.issues-summary:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.issues-summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: -3px;
+}
+
+.issues-summary .chevron {
+  flex: none;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.issues-accordion[open] .issues-summary .chevron {
+  transform: rotate(-135deg);
+}
+
+.issues-accordion .issue-list {
+  margin: 0;
+  padding: 0 0.6rem 0.6rem;
+}
+
+.issues-accordion .issue {
+  background: var(--surface);
+}
+
+.issues-accordion .more-note {
+  margin: 0;
+  padding: 0 0.9rem 0.7rem;
+}
+
 .issue-list {
   list-style: none;
   margin: 0.9rem 0 0;

@@ -85,6 +85,13 @@ function renderIssue(issue) {
   return item;
 }
 
+function buildIssueList(issues) {
+  const list = el('ul', 'issue-list');
+  const visible = issues.slice(0, 8);
+  for (const issue of visible) list.append(renderIssue(issue));
+  return { list, hiddenCount: issues.length - visible.length };
+}
+
 function renderCheck(check) {
   const card = el('article', 'check-card');
   card.dataset.status = check.status;
@@ -99,15 +106,25 @@ function renderCheck(check) {
   if (check.message) card.append(el('p', 'check-message', check.message));
 
   if (check.issues.length) {
-    const list = el('ul', 'issue-list');
-    const visible = check.issues.slice(0, 8);
-    for (const issue of visible) list.append(renderIssue(issue));
-    card.append(list);
+    const { list, hiddenCount } = buildIssueList(check.issues);
+    const moreNote =
+      hiddenCount > 0
+        ? el('p', 'more-note', `+${hiddenCount} more similar issue(s) not shown.`)
+        : null;
 
-    if (check.issues.length > visible.length) {
-      card.append(
-        el('p', 'more-note', `+${check.issues.length - visible.length} more similar issue(s) not shown.`),
-      );
+    if (check.issues.length === 1) {
+      card.append(list);
+      if (moreNote) card.append(moreNote);
+    } else {
+      const details = el('details', 'issues-accordion');
+      const summary = el('summary', 'issues-summary');
+      summary.append(el('span', null, `${check.issues.length} issues`));
+      const chevron = el('span', 'chevron');
+      chevron.setAttribute('aria-hidden', 'true');
+      summary.append(chevron);
+      details.append(summary, list);
+      if (moreNote) details.append(moreNote);
+      card.append(details);
     }
   }
 
