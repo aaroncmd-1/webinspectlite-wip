@@ -87,7 +87,7 @@ h3 {
 }
 
 .page {
-  width: min(100% - 2.5rem, 60rem);
+  width: min(100% - 2rem, 78rem);
   margin-inline: auto;
   padding: 1.75rem 0 3rem;
   display: flex;
@@ -124,22 +124,11 @@ h3 {
   box-shadow: inset 0 0 0 4px var(--surface);
 }
 
-.phase-badge {
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent-strong);
-  background: var(--accent-wash);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-}
-
 /* Hero -------------------------------------------------------------------- */
 
 .hero {
   padding: clamp(1.5rem, 4vw, 3.5rem) 0 2.5rem;
-  max-width: 44rem;
+  max-width: 50rem;
 }
 
 .eyebrow {
@@ -297,6 +286,14 @@ h3 {
   margin-bottom: 1.25rem;
 }
 
+.results-head > div {
+  min-width: 0;
+}
+
+#results-meta {
+  overflow-wrap: anywhere;
+}
+
 .results-head h2 {
   margin: 0 0 0.2rem;
   font-size: 1.45rem;
@@ -333,6 +330,7 @@ h3 {
 }
 
 .summary-card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -374,9 +372,11 @@ h3 {
 .checks {
   display: grid;
   gap: 0.85rem;
+  min-width: 0;
 }
 
 .check-card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-left: 3px solid var(--line);
@@ -402,12 +402,15 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-width: 0;
 }
 
 .check-head h3 {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .pill {
@@ -447,9 +450,11 @@ h3 {
   padding: 0;
   display: grid;
   gap: 0.7rem;
+  min-width: 0;
 }
 
 .issue {
+  min-width: 0;
   background: var(--surface-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -460,8 +465,14 @@ h3 {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
   font-weight: 600;
   font-size: 0.92rem;
+}
+
+.issue-title > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .severity-dot {
@@ -487,6 +498,7 @@ h3 {
   margin: 0.3rem 0 0;
   font-size: 0.88rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .issue .recommendation {
@@ -497,11 +509,15 @@ h3 {
 .issue pre {
   font-family: var(--mono);
   font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .issue pre {
   margin: 0.5rem 0 0;
   padding: 0.55rem 0.7rem;
+  max-width: 100%;
+  white-space: pre-wrap;
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--line);
