@@ -45,7 +45,7 @@ function renderSummary(data) {
   const cards = [
     { value: data.summary.totalChecks, label: 'Checks run', tone: 'neutral' },
     { value: data.summary.passed, label: 'Passed', tone: 'pass' },
-    { value: data.summary.warnings, label: 'Need review', tone: 'warn' },
+    { value: data.summary.warnings, label: 'Need reviewing', tone: 'warn' },
     { value: data.summary.failed, label: 'Need fixing', tone: 'fail' },
   ];
 

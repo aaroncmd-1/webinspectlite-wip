@@ -64,7 +64,7 @@ test('detects missing document basics', () => {
   const report = analyzeHtml(brokenPage);
 
   assert.equal(checkById(report, 'page-title').status, 'warn'); // "Hi" is short
-  assert.equal(checkById(report, 'meta-description').status, 'fail');
+  assert.equal(checkById(report, 'meta-description').status, 'warn');
   assert.equal(checkById(report, 'html-lang').status, 'fail');
   assert.equal(checkById(report, 'charset').status, 'warn');
   assert.equal(checkById(report, 'viewport').status, 'warn');
@@ -74,7 +74,7 @@ test('detects image, heading, form, and button problems', () => {
   const report = analyzeHtml(brokenPage);
 
   assert.equal(checkById(report, 'images-alt').status, 'fail');
-  assert.equal(checkById(report, 'headings').status, 'fail'); // no h1
+  assert.equal(checkById(report, 'headings').status, 'warn'); // no h1
   assert.equal(checkById(report, 'heading-order').status, 'warn'); // h2 first
   assert.equal(checkById(report, 'form-labels').status, 'fail');
   assert.equal(checkById(report, 'button-names').status, 'fail');

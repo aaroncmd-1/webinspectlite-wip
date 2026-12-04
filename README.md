@@ -62,6 +62,12 @@ The browser never fetches the target site directly, which avoids cross-origin
 Each issue includes a severity, a short explanation, the affected element where
 available, and a suggested fix.
 
+Results are grouped into two friendly buckets: **Need fixing** for common,
+user-facing problems (missing titles, labels, alt text, accessible names, and
+document language), and **Need reviewing** for worthwhile best-practice
+improvements (meta descriptions, heading structure, link targets, duplicate ids,
+deprecated elements, and similar polish).
+
 ## API
 
 `POST /api/scan`
