@@ -1,0 +1,175 @@
+const form = document.querySelector('#scan-form');
+const input = document.querySelector('#url');
+const button = document.querySelector('#scan-button');
+const statusLine = document.querySelector('#status');
+const results = document.querySelector('#results');
+const summary = document.querySelector('#summary');
+const checks = document.querySelector('#checks');
+const resultsMeta = document.querySelector('#results-meta');
+const rescan = document.querySelector('#rescan');
+
+const STATUS_LABEL = { pass: 'Passed', warn: 'Review', fail: 'Fix' };
+const STATUS_ORDER = { fail: 0, warn: 1, pass: 2 };
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function setStatus(message, tone = 'neutral') {
+  statusLine.textContent = message;
+  if (tone === 'neutral') statusLine.removeAttribute('data-tone');
+  else statusLine.dataset.tone = tone;
+}
+
+function setLoading(loading) {
+  button.disabled = loading;
+  form.classList.toggle('is-loading', loading);
+  input.readOnly = loading;
+}
+
+function formatTime(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleString(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+}
+
+function renderSummary(data) {
+  summary.replaceChildren();
+
+  const cards = [
+    { value: data.summary.totalChecks, label: 'Checks run', tone: 'neutral' },
+    { value: data.summary.passed, label: 'Passed', tone: 'pass' },
+    { value: data.summary.warnings, label: 'Need review', tone: 'warn' },
+    { value: data.summary.failed, label: 'Need fixing', tone: 'fail' },
+  ];
+
+  for (const card of cards) {
+    const article = el('article', 'summary-card');
+    article.dataset.tone = card.tone;
+    article.append(el('span', 'value', String(card.value)), el('span', 'label', card.label));
+    summary.append(article);
+  }
+}
+
+function renderIssue(issue) {
+  const item = el('li', 'issue');
+
+  const title = el('div', 'issue-title');
+  const dot = el('span', 'severity-dot');
+  dot.dataset.severity = issue.severity;
+  dot.setAttribute('aria-hidden', 'true');
+  title.append(dot, el('span', null, issue.title));
+  item.append(title);
+
+  if (issue.description) item.append(el('p', null, issue.description));
+  if (issue.element) {
+    const pre = el('pre');
+    pre.append(el('code', null, issue.element));
+    item.append(pre);
+  }
+  if (issue.recommendation) {
+    item.append(el('p', 'recommendation', issue.recommendation));
+  }
+  if (issue.code) {
+    const pre = el('pre');
+    pre.append(el('code', null, issue.code));
+    item.append(pre);
+  }
+
+  return item;
+}
+
+function renderCheck(check) {
+  const card = el('article', 'check-card');
+  card.dataset.status = check.status;
+
+  const head = el('div', 'check-head');
+  head.append(el('h3', null, check.title));
+  const pill = el('span', 'pill', STATUS_LABEL[check.status] ?? check.status);
+  pill.dataset.status = check.status;
+  head.append(pill);
+  card.append(head);
+
+  if (check.message) card.append(el('p', 'check-message', check.message));
+
+  if (check.issues.length) {
+    const list = el('ul', 'issue-list');
+    const visible = check.issues.slice(0, 8);
+    for (const issue of visible) list.append(renderIssue(issue));
+    card.append(list);
+
+    if (check.issues.length > visible.length) {
+      card.append(
+        el('p', 'more-note', `+${check.issues.length - visible.length} more similar issue(s) not shown.`),
+      );
+    }
+  }
+
+  return card;
+}
+
+function renderResults(data) {
+  renderSummary(data);
+
+  const sorted = [...data.checks].sort(
+    (a, b) => (STATUS_ORDER[a.status] ?? 3) - (STATUS_ORDER[b.status] ?? 3),
+  );
+  checks.replaceChildren(...sorted.map(renderCheck));
+
+  const scanned = formatTime(data.scannedAt);
+  resultsMeta.textContent = scanned
+    ? `${data.url} · scanned ${scanned} · ${data.summary.issues} issue(s) found`
+    : `${data.url} · ${data.summary.issues} issue(s) found`;
+
+  results.hidden = false;
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const url = input.value.trim();
+  if (!url) {
+    setStatus('Enter a URL to inspect.', 'error');
+    input.focus();
+    return;
+  }
+
+  setLoading(true);
+  setStatus('Reading the page and running checks…');
+  results.hidden = true;
+
+  try {
+    const response = await fetch('/api/scan', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ url }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || `The scan failed (HTTP ${response.status}).`);
+    }
+
+    renderResults(data);
+    setStatus('Scan complete.');
+  } catch (error) {
+    setStatus(error.message || 'Something went wrong. Please try again.', 'error');
+  } finally {
+    setLoading(false);
+  }
+});
+
+rescan.addEventListener('click', () => {
+  input.focus();
+  input.select();
+  results.hidden = true;
+  setStatus('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});

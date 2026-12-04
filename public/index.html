@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="WebInspect Lite is a small, personal tool that inspects a website's HTML for common quality and accessibility issues."
+    />
+    <title>WebInspect Lite · Gentle website QA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="WebInspect Lite home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>WebInspect Lite</span>
+        </a>
+        <span class="phase-badge">Phase 1 · HTML inspection</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <p class="eyebrow">A quieter way to check your work</p>
+          <h1 id="hero-title">Gentle checks for calmer releases.</h1>
+          <p class="lede">
+            Enter a public URL and WebInspect Lite will read the page's HTML,
+            look for common quality and accessibility issues, and explain how to
+            fix them.
+          </p>
+
+          <form id="scan-form" class="scan-form" novalidate>
+            <label class="sr-only" for="url">Website URL</label>
+            <div class="field">
+              <input
+                id="url"
+                name="url"
+                type="url"
+                inputmode="url"
+                autocomplete="url"
+                spellcheck="false"
+                placeholder="https://example.com"
+                required
+              />
+              <button id="scan-button" type="submit">
+                <span class="button-label">Inspect site</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="results" class="results" hidden aria-labelledby="results-title">
+          <div class="results-head">
+            <div>
+              <h2 id="results-title">Inspection report</h2>
+              <p id="results-meta" class="muted"></p>
+            </div>
+            <button id="rescan" class="ghost-button" type="button">Scan again</button>
+          </div>
+
+          <div id="summary" class="summary" aria-label="Summary of checks"></div>
+          <div id="checks" class="checks"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Phase 1 covers static HTML inspection. Form testing and deeper
+          accessibility checks arrive in later phases.
+        </p>
+        <p class="muted">
+          Only scan sites you own or have permission to test.
+        </p>
+      </footer>
+    </div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
