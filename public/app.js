@@ -131,13 +131,43 @@ function renderCheck(check) {
   return card;
 }
 
+function renderPassedGroup(passedChecks) {
+  const details = el('details', 'issues-accordion passed-accordion');
+
+  const summary = el('summary', 'issues-summary');
+  const count = passedChecks.length;
+  summary.append(el('span', null, `${count} check${count === 1 ? '' : 's'} passed`));
+  const chevron = el('span', 'chevron');
+  chevron.setAttribute('aria-hidden', 'true');
+  summary.append(chevron);
+
+  const list = el('ul', 'passed-list');
+  for (const check of passedChecks) {
+    const row = el('li', 'passed-row');
+    row.append(el('span', 'passed-row-title', check.title));
+    if (check.message) row.append(el('span', 'passed-row-message', check.message));
+    const pill = el('span', 'pill', STATUS_LABEL.pass);
+    pill.dataset.status = 'pass';
+    row.append(pill);
+    list.append(row);
+  }
+
+  details.append(summary, list);
+  return details;
+}
+
 function renderResults(data) {
   renderSummary(data);
 
   const sorted = [...data.checks].sort(
     (a, b) => (STATUS_ORDER[a.status] ?? 3) - (STATUS_ORDER[b.status] ?? 3),
   );
-  checks.replaceChildren(...sorted.map(renderCheck));
+  const active = sorted.filter((check) => check.status !== 'pass');
+  const passed = sorted.filter((check) => check.status === 'pass');
+
+  const nodes = active.map(renderCheck);
+  if (passed.length) nodes.push(renderPassedGroup(passed));
+  checks.replaceChildren(...nodes);
 
   const scanned = formatTime(data.scannedAt);
   resultsMeta.textContent = scanned

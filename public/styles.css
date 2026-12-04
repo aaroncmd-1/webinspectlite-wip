@@ -508,6 +508,58 @@ h3 {
   padding: 0 0.9rem 0.7rem;
 }
 
+.passed-accordion {
+  margin-top: 0.85rem;
+}
+
+.passed-accordion .issues-summary {
+  color: var(--pass);
+}
+
+.passed-accordion[open] .issues-summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.passed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0.65rem 0.65rem;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.passed-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  min-width: 0;
+  padding: 0.5rem 0.55rem;
+  border-radius: var(--radius-sm);
+}
+
+.passed-row:hover {
+  background: var(--surface-soft);
+}
+
+.passed-row-title {
+  flex: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.passed-row-message {
+  flex: 1 1 14rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.passed-row .pill {
+  margin-left: auto;
+}
+
 .issue-list {
   list-style: none;
   margin: 0.9rem 0 0;
