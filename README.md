@@ -156,3 +156,7 @@ Limitations
 - Can only scan sites you own or have permission to test (public websites)
 
 Both local and private addresses are intentionally allowed so you can scan ur own development server, but cloud-metadata hosts are blocked. U need to add a proper network-level protection if u deploy this publicly.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
