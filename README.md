@@ -1,4 +1,4 @@
-# WebInspect Lite (Local host)
+# WebInspect Lite (local host)
 
 A small, personal automated website QA tool. Enter a public URL and get a calm, readable report of common HTML, structure, and accessibility issues with recommendations.
 
@@ -9,7 +9,7 @@ A small, personal automated website QA tool. Enter a public URL and get a calm, 
 - **HTML analysis:** [Cheerio](https://cheerio.js.org/)
 - **Tests:** Node's built-in test runner (`node --test`)
 
-## Starting
+## To start:
 
 Needs Node.js 18.17 or newer
 
