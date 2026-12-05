@@ -121,9 +121,9 @@ Errors return `{ "error": "…" }` with an appropriate HTTP status.
 └── package.json
 ```
 
-## Roadmap
+Roadmap
 
-### Phase 1 — Basic HTML inspection ✅
+Phase 1 — Basic HTML inspection 
 
 - Website interface
 - URL input
@@ -131,34 +131,28 @@ Errors return `{ "error": "…" }` with an appropriate HTTP status.
 - Basic HTML issue detection
 - Results display
 
-### Phase 2 — Automated form testing
+Phase 2 — Automated form testing
 
 - Integrate Playwright
 - Test form validation behaviour
 - Check required fields and input restrictions
 - Add more detailed QA results
 
-### Phase 3 — Advanced QA features
+Phase 3 — Advanced QA features
 
 - Accessibility testing
 - Improved report generation
-- Severity classifications (already present in a basic form)
+- Severity classifications
 - Suggested code improvements
 - Scan history
 
-## Limitations
+Limitations
 
-- The tool cannot inspect private backend code or database logic of external sites.
-- Some sites block automated requests or require authentication.
-- Static HTML inspection cannot detect every issue caused by JavaScript.
-- Some form validations can only be tested through browser interaction (Phase 2).
-- Automated results are not a guarantee that a site is defect-free.
-- Only scan sites you own or have permission to test.
+- This tool cant access the backend code or database logics of a website that you dont own
+- Some websites block automated requests or require authentication
+- Static HTML inspection cant detect every issue caused by javaScript
+- Some form validations can only be tested through browser interaction
+- The automated results does not always guarantee that the website is detect-free
+- Can only scan sites you own or have permission to test (public websites)
 
-Local and private addresses are intentionally allowed so you can scan your own
-development server. Obvious cloud-metadata hosts are blocked. If you deploy this
-publicly, add proper network-level protections.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Both local and private addresses are intentionally allowed so you can scan ur own development server, but cloud-metadata hosts are blocked. U need to add a proper network-level protection if u deploy this publicly.
