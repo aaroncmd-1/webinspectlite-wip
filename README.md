@@ -1,22 +1,17 @@
-# WebInspect Lite
+# WebInspect Lite (Local host)
 
-A small, personal automated website QA tool. Enter a public URL and get a calm,
-readable report of common HTML, structure, and accessibility issues — with
-plain-language recommendations.
-
-> **Status: Phase 1 complete.** Static HTML inspection is working. Form testing
-> and deeper accessibility checks are planned for later phases.
+A small, personal automated website QA tool. Enter a public URL and get a calm, readable report of common HTML, structure, and accessibility issues with recommendations.
 
 ## Tech stack
 
+- **Frontend:** plain HTML, CSS, and JavaScript (no framework, no build step)
 - **Backend:** Node.js + [Express](https://expressjs.com/)
 - **HTML analysis:** [Cheerio](https://cheerio.js.org/)
-- **Frontend:** plain HTML, CSS, and JavaScript (no framework, no build step)
 - **Tests:** Node's built-in test runner (`node --test`)
 
-## Getting started
+## Starting
 
-Requires Node.js 18.17 or newer.
+Needs Node.js 18.17 or newer
 
 ```sh
 npm install
@@ -39,13 +34,12 @@ npm test
 
 ## How it works
 
-1. You enter a URL in the browser.
-2. The Express server fetches the page's public HTML (15s timeout, 5 MB cap).
-3. The analyzer in `lib/analyzer.js` runs a fixed set of Phase 1 rules.
-4. Results are returned as JSON and rendered as a summary plus per-check cards.
+1. Put the URL of the website in the browser
+2. The Express server fetches the page's public HTML
+3. The analyzer in `lib/analyzer.js` runs a fixed set of rules for phase 1
+4. Results are returned as JSON and rendered as a summary plus per-check cards
 
-The browser never fetches the target site directly, which avoids cross-origin
-(CORS) restrictions.
+The browser never fetches the target site directly, which avoids cross-origin (CORS) restrictions.
 
 ## Checks in Phase 1
 
@@ -62,11 +56,7 @@ The browser never fetches the target site directly, which avoids cross-origin
 Each issue includes a severity, a short explanation, the affected element where
 available, and a suggested fix.
 
-Results are grouped into two friendly buckets: **Need fixing** for common,
-user-facing problems (missing titles, labels, alt text, accessible names, and
-document language), and **Need reviewing** for worthwhile best-practice
-improvements (meta descriptions, heading structure, link targets, duplicate ids,
-deprecated elements, and similar polish).
+Results are grouped into two friendly buckets: **Need fixing** for common, user-facing problems (missing titles, labels, alt text, accessible names, and document language), and **Need reviewing** for worthwhile best-practice improvements (meta descriptions, heading structure, link targets, duplicate ids, deprecated elements, and similar polish).
 
 ## API
 
