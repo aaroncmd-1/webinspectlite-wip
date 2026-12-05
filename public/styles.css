@@ -402,6 +402,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
   min-width: 0;
 }
 
@@ -411,6 +412,46 @@ h3 {
   font-weight: 600;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.check-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  flex: none;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.copy-button:hover {
+  color: var(--accent-strong);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--surface-soft);
+}
+
+.copy-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.copy-button.is-copied {
+  color: var(--pass);
+  border-color: color-mix(in srgb, var(--pass) 45%, var(--line));
+  background: var(--pass-wash);
 }
 
 .pill {
