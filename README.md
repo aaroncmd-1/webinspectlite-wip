@@ -139,7 +139,7 @@ Phase 1 — Basic HTML inspection
 
 Phase 2 — Automated form testing
 
-- Day 1 done — Playwright foundation and browser-rendered scans
+- Playwright foundation and browser-rendered scans
 - Test form validation behaviour
 - Check required fields and input restrictions
 - Add more detailed QA results
