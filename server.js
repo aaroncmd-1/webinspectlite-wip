@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyzeHtml } from './lib/analyzer.js';
 import { fetchPage, ScanError } from './lib/fetchPage.js';
+import { closeBrowser, loadPageInBrowser } from './lib/browser.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, 'public');
@@ -14,14 +15,24 @@ app.use(express.json({ limit: '64kb' }));
 app.use(express.static(publicDir, { extensions: ['html'] }));
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, phase: 1 });
+  res.json({ ok: true, phase: 2, day: 1 });
 });
 
 app.post('/api/scan', async (req, res) => {
   try {
-    const page = await fetchPage(req.body?.url);
+    const engine = req.body?.engine === 'browser' ? 'browser' : 'http';
+    const page =
+      engine === 'browser'
+        ? await loadPageInBrowser(req.body?.url)
+        : await fetchPage(req.body?.url);
+
     const report = analyzeHtml(page.html, { url: page.finalUrl });
-    res.json(report);
+    res.json({
+      ...report,
+      engine,
+      httpStatus: page.status ?? null,
+      durationMs: page.durationMs ?? null,
+    });
   } catch (error) {
     if (error instanceof ScanError) {
       res.status(error.status).json({ error: error.message });
@@ -49,7 +60,20 @@ app.use((error, _req, res, _next) => {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const port = Number(process.env.PORT) || 3000;
-  app.listen(port, () => {
+  const server = app.listen(port, () => {
     console.log(`WebInspect Lite running at http://localhost:${port}`);
   });
+
+  let shuttingDown = false;
+  const shutdown = async (signal) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    console.log(`${signal} received, closing the browser and server...`);
+    server.close();
+    await closeBrowser();
+    process.exit(0);
+  };
+
+  process.once('SIGINT', () => shutdown('SIGINT'));
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
 }

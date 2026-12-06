@@ -7,6 +7,7 @@ A small, personal automated website QA tool. Enter a public URL and get a calm, 
 - **Frontend:** plain HTML, CSS, and JavaScript (no framework, no build step)
 - **Backend:** Node.js + [Express](https://expressjs.com/)
 - **HTML analysis:** [Cheerio](https://cheerio.js.org/)
+- **Browser automation:** [Playwright](https://playwright.dev/) (Chromium)
 - **Tests:** Node's built-in test runner (`node --test`)
 
 ## To start:
@@ -19,6 +20,12 @@ npm start
 ```
 
 Then open <http://localhost:3000>.
+
+For browser-rendered scans (Phase 2), install Chromium once:
+
+```sh
+npm run browser:install
+```
 
 For development with automatic restarts:
 
@@ -95,6 +102,14 @@ Returns the report:
 
 Errors return `{ "error": "…" }` with an appropriate HTTP status.
 
+Pass `"engine": "browser"` to render the page with Playwright before analysis. This is slower, but it sees content added by JavaScript:
+
+```json
+{ "url": "https://example.com", "engine": "browser" }
+```
+
+Responses also include `engine`, `httpStatus`, and `durationMs`.
+
 ## Project structure
 
 ```
@@ -102,6 +117,7 @@ Errors return `{ "error": "…" }` with an appropriate HTTP status.
 ├── server.js              # Express app and /api/scan route
 ├── lib/
 │   ├── analyzer.js        # Phase 1 inspection rules
+│   ├── browser.js         # Playwright browser engine (Phase 2)
 │   └── fetchPage.js       # URL normalization and HTML fetching
 ├── public/
 │   ├── index.html
@@ -123,7 +139,7 @@ Phase 1 — Basic HTML inspection
 
 Phase 2 — Automated form testing
 
-- Integrate Playwright
+- Day 1 done — Playwright foundation and browser-rendered scans
 - Test form validation behaviour
 - Check required fields and input restrictions
 - Add more detailed QA results
