@@ -110,6 +110,16 @@ Pass `"engine": "browser"` to render the page with Playwright before analysis. T
 
 Responses also include `engine`, `httpStatus`, and `durationMs`.
 
+`POST /api/forms`
+
+Reads the rendered forms without submitting anything:
+
+```json
+{ "url": "https://example.com/signup" }
+```
+
+Returns each form's method, action, fields (type, name, label, required, length limits, pattern, options), and buttons, plus a summary of the inventory. Form discovery always uses the browser engine.
+
 ## Project structure
 
 ```
@@ -118,6 +128,7 @@ Responses also include `engine`, `httpStatus`, and `durationMs`.
 ├── lib/
 │   ├── analyzer.js        # Phase 1 inspection rules
 │   ├── browser.js         # Playwright browser engine (Phase 2)
+│   ├── forms.js           # Form discovery (Phase 2)
 │   └── fetchPage.js       # URL normalization and HTML fetching
 ├── public/
 │   ├── index.html
@@ -140,6 +151,7 @@ Phase 1 — Basic HTML inspection
 Phase 2 — Automated form testing
 
 - Playwright foundation and browser-rendered scans
+- Form discovery — fields, labels, constraints, buttons (Day 2)
 - Test form validation behaviour
 - Check required fields and input restrictions
 - Add more detailed QA results
