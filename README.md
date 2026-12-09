@@ -120,6 +120,18 @@ Reads the rendered forms without submitting anything:
 
 Returns each form's method, action, fields (type, name, label, required, length limits, pattern, options), and buttons, plus a summary of the inventory. Form discovery always uses the browser engine.
 
+`POST /api/forms/validate`
+
+Exercises the forms' built-in validation and reports anything that lets a bad answer through:
+
+```json
+{ "url": "https://example.com/signup" }
+```
+
+Each field is tested with values it should reject (empty required fields, malformed emails and URLs, values outside `min`/`max`, wrong `pattern` formats, short `minlength` values, over-long `maxlength` input, and off-`step` numbers). The response contains `summary`, a flat `issues` list, and per-form, per-field probe results.
+
+This stays read-only: values are typed or assigned, validation state is read from the browser, and nothing is ever submitted. Tests also flag forms with `novalidate`, unreadable `pattern` values, and constraints attached to field types that ignore them.
+
 ## Project structure
 
 ```
@@ -129,6 +141,7 @@ Returns each form's method, action, fields (type, name, label, required, length 
 │   ├── analyzer.js        # Phase 1 inspection rules
 │   ├── browser.js         # Playwright browser engine (Phase 2)
 │   ├── forms.js           # Form discovery (Phase 2)
+│   ├── formValidation.js  # Form validation testing (Phase 2)
 │   └── fetchPage.js       # URL normalization and HTML fetching
 ├── public/
 │   ├── index.html
@@ -152,6 +165,7 @@ Phase 2 — Automated form testing
 
 - Playwright foundation and browser-rendered scans
 - Form discovery — fields, labels, constraints, buttons (Day 2)
+- Form validation testing — required, formats, ranges, lengths (Day 3)
 - Test form validation behaviour
 - Check required fields and input restrictions
 - Add more detailed QA results

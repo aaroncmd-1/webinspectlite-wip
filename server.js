@@ -5,6 +5,7 @@ import { analyzeHtml } from './lib/analyzer.js';
 import { fetchPage, ScanError } from './lib/fetchPage.js';
 import { closeBrowser, loadPageInBrowser } from './lib/browser.js';
 import { discoverFormsInBrowser, summarizeForms } from './lib/forms.js';
+import { testFormValidationInBrowser } from './lib/formValidation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, 'public');
@@ -16,7 +17,7 @@ app.use(express.json({ limit: '64kb' }));
 app.use(express.static(publicDir, { extensions: ['html'] }));
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, phase: 2, day: 2 });
+  res.json({ ok: true, phase: 2, day: 3 });
 });
 
 app.post('/api/scan', async (req, res) => {
@@ -62,6 +63,28 @@ app.post('/api/forms', async (req, res) => {
     }
     console.error('[forms] unexpected error:', error);
     res.status(500).json({ error: 'Something went wrong while discovering forms.' });
+  }
+});
+
+app.post('/api/forms/validate', async (req, res) => {
+  try {
+    const result = await testFormValidationInBrowser(req.body?.url);
+    res.json({
+      url: result.finalUrl,
+      finalUrl: result.finalUrl,
+      status: result.status,
+      durationMs: result.durationMs,
+      summary: result.summary,
+      issues: result.issues,
+      forms: result.forms,
+    });
+  } catch (error) {
+    if (error instanceof ScanError) {
+      res.status(error.status).json({ error: error.message });
+      return;
+    }
+    console.error('[forms] unexpected error:', error);
+    res.status(500).json({ error: 'Something went wrong while testing the forms.' });
   }
 });
 
